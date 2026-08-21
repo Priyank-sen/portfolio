@@ -1495,7 +1495,7 @@ h1.hero-name .wd:hover .em .ch{color:#FFFFFF}
 .rc-art{display:grid;place-items:center;align-content:center;min-height:0}
 .rc-art > *{width:100%}
 .rc-p{color:var(--muted);font-size:1.04rem;line-height:1.58}
-.rc-tools{display:flex;flex-wrap:wrap;gap:.36rem;padding-top:.9rem;border-top:1px solid var(--line-p)}
+.rc-tools{display:flex;flex-wrap:wrap;align-items:center;align-content:flex-start;gap:.36rem;padding-top:.9rem;border-top:1px solid var(--line-p)}
 .rc-tools span{
   font-family:"JetBrains Mono",monospace;font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;
   color:var(--muted);border:1px solid var(--line-p);border-radius:999px;padding:.3rem .7rem;
@@ -1671,7 +1671,8 @@ h1.hero-name .wd:hover .em .ch{color:#FFFFFF}
         until all four faces have come round ---- */
 .ring-scroll{position:relative;height:420vh;margin-top:1rem}
 .ring-pin{
-  position:sticky;top:0;height:100vh;
+  position:sticky;top:0;
+  height:100vh;height:100svh;   /* svh = address bar ke bina wali asli height */
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   gap:.2rem;
 }
@@ -1904,6 +1905,9 @@ h1.hero-name .wd:hover .em .ch{color:#FFFFFF}
 /* no room for both on short or narrow screens — the list is the content */
 @media (max-width:700px),(max-height:820px){
   .rc .cd,.rc .fg,.rc .dp,.rc .rs{display:none}
+  /* display:none art ko grid se hata deta hai -> 4 children se 3 ho jaate hain.
+     Template bhi 3-row karo, warna tools 1fr row me girkar stretch ho jaata hai. */
+  .rc.has-art{grid-template-rows:auto 1fr auto}
   .rc-list.tight{gap:.6rem}
   .rc-list.tight li{padding:.92rem 1.1rem;font-size:1.04rem}
   .rc-list.tight li i{width:27px;height:27px;font-size:.72rem}
@@ -1914,6 +1918,38 @@ h1.hero-name .wd:hover .em .ch{color:#FFFFFF}
   .rc-list.tight li{padding:.68rem .8rem;font-size:.86rem}
   .rc-list.tight li i{width:22px;height:22px;font-size:.62rem}
   .rc-list.tight li::after{left:calc(.8rem + 10px);height:.45rem}
+}
+
+/* =========================================================
+   HOW I WORK — phones: stage viewport ke saath shrink kare,
+   fixed 485px ke bajaye. Warna chhote phone pe card kat-ta hai.
+   ========================================================= */
+@media (max-width:600px){
+  .ring-stage{height:485px;height:min(485px,60svh)}
+}
+/* chhoti height wale phones (iPhone SE, purane Android) */
+@media (max-width:600px) and (max-height:700px){
+  .ring-stage{height:min(400px,56svh)}
+  .rc{padding:.95rem 1rem .9rem;gap:.55rem}
+  .rc-n{width:32px;height:32px;font-size:.56rem}
+  .rc-ttl h4{font-size:1.08rem}
+  .rc-ttl span{font-size:.5rem;letter-spacing:.12em}
+  .rc-list,.rc-list.tight{gap:.34rem}
+  .rc-list li,.rc-list.tight li{padding:.5rem .7rem;font-size:.78rem;gap:.55rem}
+  .rc-list li i,.rc-list.tight li i{width:19px;height:19px;font-size:.54rem}
+  .rc-list li::after,.rc-list.tight li::after{left:calc(.7rem + 9px);height:.34rem}
+  .rc-tools{padding-top:.6rem;gap:.28rem}
+  .rc-tools span{font-size:.5rem;padding:.22rem .5rem}
+  .ring-meter{margin-top:.9rem;gap:.7rem}
+  .rm{font-size:.56rem;letter-spacing:.06em;padding-top:.55rem}
+  .ring-eyebrow{margin-bottom:.8rem}
+}
+
+/* jab card me art bhi hai to bachi hui jagah neeche jaye,
+   beech me khaali gap na bane */
+.rc.has-art .rc-list{align-content:start}
+@media (max-width:700px),(max-height:820px){
+  .rc.has-art .rc-list{align-content:center}
 }
 
   </style>
