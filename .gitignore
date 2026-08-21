@@ -1,0 +1,6 @@
+# local working copy, not part of the site
+index.backup.html
+
+.DS_Store
+Thumbs.db
+.vercel
