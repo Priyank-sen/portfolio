@@ -38,13 +38,7 @@
   html{scroll-behavior:smooth}
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
-    /* infinite loops ko rokna hai, tez nahi karna — warna .001s + infinite
-       ka matlab hota hai 1000 loops per second (ticker, pulses, blink...) */
-    *,*::before,*::after{
-      animation-duration:.001s!important;
-      animation-iteration-count:1!important;
-      transition-duration:.001s!important;
-    }
+    *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
   }
   body{
     background:var(--paper);
@@ -2565,6 +2559,7 @@ h1.hero-name .wd:hover .em .ch{color:#FFFFFF}
       <div class="f-acts rv">
         <button class="btn btn-fill magnetic" id="copy-mail">Copy email</button>
         <a class="btn btn-line magnetic" href="tel:+918700425914">+91 87004 25914</a>
+        <a class="btn btn-line magnetic" href="https://github.com/Priyank-sen" target="_blank" rel="noopener">GitHub ↗</a>
         <a class="btn btn-line magnetic" href="https://www.linkedin.com/in/priyank-sen-82017b253" target="_blank" rel="noopener">LinkedIn ↗</a>
       </div>
       <div class="f-meta">
