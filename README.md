@@ -47,8 +47,9 @@ the local server does not update the public site.
 
 1. Add **https://priyank-sen.vercel.app/** as a **URL-prefix property** in
    [Google Search Console](https://search.google.com/search-console/about).
-   Verify ownership with the HTML verification file or meta tag Google supplies,
-   and keep that file/tag deployed. Do not invent a verification token. If you
+   The verification file supplied in Search Console is
+   `google6258aa1bb57791c8.html`; it is included at the site root. Once it is live,
+   click **Verify** in Search Console and keep the file deployed afterward. If you
    later use a custom domain, DNS verification is also available.
 2. Open the live home page, `robots.txt`, and `sitemap.xml`; confirm they return
    successfully and identify the same canonical address.
